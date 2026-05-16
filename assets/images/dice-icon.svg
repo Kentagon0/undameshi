@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- サイコロの本体 - 少し傾けて表示 -->
+  <g transform="translate(100, 100) rotate(-15) translate(-100, -100)">
+    <!-- サイコロの面 -->
+    <rect x="30" y="30" width="140" height="140" rx="20" ry="20" fill="url(#diceGradient)" stroke="#333" stroke-width="4"/>
+    
+    <!-- サイコロの目 -->
+    <!-- 左上の目 -->
+    <circle cx="60" cy="60" r="15" fill="#333"/>
+    <!-- 右上の目 -->
+    <circle cx="140" cy="60" r="15" fill="#333"/>
+    <!-- 中央の目 -->
+    <circle cx="100" cy="100" r="15" fill="#333"/>
+    <!-- 左下の目 -->
+    <circle cx="60" cy="140" r="15" fill="#333"/>
+    <!-- 右下の目 -->
+    <circle cx="140" cy="140" r="15" fill="#333"/>
+    
+    <!-- サイコロの縁取りハイライト -->
+    <rect x="35" y="35" width="130" height="10" rx="5" ry="5" fill="#FFFFFF" opacity="0.3"/>
+    <rect x="35" y="35" width="10" height="130" rx="5" ry="5" fill="#FFFFFF" opacity="0.3"/>
+  </g>
+  
+  <!-- 悪魔風の装飾 - 小さな角 -->
+  <path d="M40,40 C35,30 30,40 35,45" stroke="#FF6B6B" stroke-width="3" fill="none"/>
+  <path d="M160,40 C165,30 170,40 165,45" stroke="#FF6B6B" stroke-width="3" fill="none"/>
+  
+  <!-- キラキラエフェクト -->
+  <circle cx="45" cy="45" r="4" fill="#FFFFFF" opacity="0.7"/>
+  <circle cx="155" cy="45" r="4" fill="#FFFFFF" opacity="0.7"/>
+  <circle cx="45" cy="155" r="4" fill="#FFFFFF" opacity="0.7"/>
+  <circle cx="155" cy="155" r="4" fill="#FFFFFF" opacity="0.7"/>
+  <circle cx="100" cy="30" r="6" fill="#FFFFFF" opacity="0.7"/>
+  
+  <!-- グラデーション定義 -->
+  <defs>
+    <linearGradient id="diceGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EEEEEE"/>
+    </linearGradient>
+  </defs>
+</svg>

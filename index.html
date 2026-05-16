@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>悪魔の運試し</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <!-- Vue.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <div v-if="currentScreen === 'selection'" class="game-selection">
+            <h1>悪魔の運試し</h1>
+            <div class="game-icons">
+                <div class="game-icon" @click="selectGame('coin')">
+                    <img src="./assets/images/coin-icon.svg" alt="コイントス">
+                    <h2>コイントス</h2>
+                </div>
+                <div class="game-icon" @click="selectGame('dice')">
+                    <img src="./assets/images/dice-icon.svg" alt="サイコロ">
+                    <h2>サイコロ</h2>
+                </div>
+                <div class="game-icon" @click="selectGame('dice2p')">
+                    <img src="./assets/images/dice2p-icon.svg" alt="サイコロ2人プレイ">
+                    <h2>サイコロ2人プレイ</h2>
+                </div>
+            </div>
+        </div>
+        
+        <!-- コインゲーム画面 -->
+        <div v-if="currentScreen === 'coin'" class="game-screen">
+            <coin-game 
+                :head-probability="coinHeadProbability" 
+                @back="goToSelection" 
+                @settings="goToSettings('coin')"
+            ></coin-game>
+        </div>
+        
+        <!-- サイコロゲーム画面 -->
+        <div v-if="currentScreen === 'dice'" class="game-screen">
+            <dice-game 
+                :dice-probabilities="diceProbabilities" 
+                @back="goToSelection" 
+                @settings="goToSettings('dice')"
+            ></dice-game>
+        </div>
+        
+        <!-- サイコロ2人プレイゲーム画面 -->
+        <div v-if="currentScreen === 'dice2p'" class="game-screen">
+            <dice2p-game 
+                :dice-p1-probabilities="diceP1Probabilities"
+                :dice-p2-probabilities="diceP2Probabilities"
+                @back="goToSelection" 
+                @settings="goToSettings('dice2p')"
+            ></dice2p-game>
+        </div>
+        
+        <!-- コイン設定画面 -->
+        <div v-if="currentScreen === 'coinSettings'" class="settings-screen">
+            <coin-settings 
+                :head-probability="coinHeadProbability" 
+                @update:head-probability="updateCoinProbability" 
+                @back="goToGame('coin')"
+            ></coin-settings>
+        </div>
+        
+        <!-- サイコロ設定画面 -->
+        <div v-if="currentScreen === 'diceSettings'" class="settings-screen">
+            <dice-settings 
+                :dice-probabilities="diceProbabilities" 
+                @update:dice-probabilities="updateDiceProbabilities" 
+                @back="goToGame('dice')"
+            ></dice-settings>
+        </div>
+        
+        <!-- サイコロ2人プレイ設定画面 -->
+        <div v-if="currentScreen === 'dice2pSettings'" class="settings-screen">
+            <dice2p-settings 
+                :dice-p1-probabilities="diceP1Probabilities"
+                :dice-p2-probabilities="diceP2Probabilities"
+                @update:dice-p1-probabilities="updateDiceP1Probabilities"
+                @update:dice-p2-probabilities="updateDiceP2Probabilities"
+                @back="goToGame('dice2p')"
+            ></dice2p-settings>
+        </div>
+    </div>
+
+    <!-- コンポーネントの読み込み -->
+    <script src="./components/coin/CoinGame.js"></script>
+    <script src="./components/coin/CoinSettings.js"></script>
+    <script src="./components/dice/DiceGame.js"></script>
+    <script src="./components/dice/DiceSettings.js"></script>
+    <script src="./components/dice2p/Dice2pGame.js"></script>
+    <script src="./components/dice2p/Dice2pSettings.js"></script>
+    
+    <!-- メインアプリケーションのJS -->
+    <script src="./assets/js/app.js"></script>
+</body>
+</html>

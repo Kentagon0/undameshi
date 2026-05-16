@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- 王冠の背景円 -->
+  <circle cx="100" cy="100" r="90" fill="#4B0082" opacity="0.2"/>
+  
+  <!-- 王様ゲームの棒 -->
+  <g transform="translate(100, 105) rotate(0) translate(-100, -105)">
+    <!-- 中央の王様の棒 -->
+    <rect x="95" y="40" width="10" height="130" rx="5" ry="5" fill="#FFD700" stroke="#B8860B" stroke-width="2"/>
+    
+    <!-- 左側の棒1 -->
+    <rect x="65" y="55" width="10" height="115" rx="5" ry="5" fill="#A0522D" stroke="#8B4513" stroke-width="2"/>
+    
+    <!-- 左側の棒2 -->
+    <rect x="35" y="60" width="10" height="110" rx="5" ry="5" fill="#A0522D" stroke="#8B4513" stroke-width="2"/>
+    
+    <!-- 右側の棒1 -->
+    <rect x="125" y="55" width="10" height="115" rx="5" ry="5" fill="#A0522D" stroke="#8B4513" stroke-width="2"/>
+    
+    <!-- 右側の棒2 -->
+    <rect x="155" y="60" width="10" height="110" rx="5" ry="5" fill="#A0522D" stroke="#8B4513" stroke-width="2"/>
+  </g>
+  
+  <!-- 王冠 -->
+  <path d="M100,30 L120,50 L100,40 L80,50 Z" fill="#FFD700" stroke="#B8860B" stroke-width="2"/>
+  
+  <!-- 王冠の宝石 -->
+  <circle cx="100" cy="40" r="5" fill="#FF0000" stroke="#B8860B" stroke-width="1"/>
+  
+  <!-- 悪魔風の装飾 - 小さな角 -->
+  <path d="M75,35 C70,25 65,35 70,40" stroke="#FF6B6B" stroke-width="3" fill="none"/>
+  <path d="M125,35 C130,25 135,35 130,40" stroke="#FF6B6B" stroke-width="3" fill="none"/>
+  
+  <!-- キラキラエフェクト -->
+  <circle cx="100" cy="38" r="3" fill="#FFFFFF" opacity="0.9"/>
+  <circle cx="80" cy="50" r="2" fill="#FFFFFF" opacity="0.7"/>
+  <circle cx="120" cy="50" r="2" fill="#FFFFFF" opacity="0.7"/>
+  <circle cx="95" cy="85" r="4" fill="#FFFFFF" opacity="0.5"/>
+  <circle cx="105" cy="120" r="3" fill="#FFFFFF" opacity="0.5"/>
+  
+  <!-- 文字 -->
+  <text x="100" y="185" font-family="Arial" font-size="18" font-weight="bold" text-anchor="middle" fill="#FFD700">王様ゲーム</text>
+</svg>
